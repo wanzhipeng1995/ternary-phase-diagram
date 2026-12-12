@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="三元相图交互动画，学习切线规则、重心规则和 P 点反应，含 8 道随堂练习。"><link rel="icon" href="data:,"><title>三元相图 · 界线与无变量点</title>
+<style>
+:root{--ink:#172f3d;--muted:#57707c;--teal:#006f65;--line:#dbe5e6;--bg:#f3f7f7;--mint:#e5f6f0;--red:#b9472b;--orange:#d35828;--blue:#405ec1}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.6 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;background:var(--bg)}button,input,select{font:inherit;color:inherit;accent-color:var(--teal)}button,select{border:1px solid var(--line);background:#fff;border-radius:9px;cursor:pointer;transition:background .15s,border-color .15s}button{padding:8px 13px;font-weight:600}button:hover:not(:disabled),select:hover{border-color:#7ab8b0;background:#eff9f7}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #74c6bb;outline-offset:2px}button:disabled{opacity:.4;cursor:default}button.dark,button.dark:hover{background:var(--teal);border-color:var(--teal);color:white}button.dark:hover{background:#00554e}button.sel{background:var(--mint);border-color:#7cbeb0;color:#006155}h1,h2,h3,p{margin:0}header,main{max-width:1190px;margin:auto;padding:0 24px}.row,header,.tabs,.opts,.transport,.legend,.bar,.tools{display:flex;align-items:center;gap:10px}.between,header,.bar{justify-content:space-between}header{padding-block:25px 18px}.logo{width:52px;height:52px;flex:none}.brand{gap:15px}h1{font-size:25px;letter-spacing:.5px;line-height:1.4}header p,.small,.legend,.note,.foot{font-size:13px;color:var(--muted)}header p{margin-top:3px}.tools button{display:flex;align-items:center;gap:7px;font-size:14px}.ico{width:18px;height:18px;vertical-align:middle;flex:none}.tabs{gap:32px;border-bottom:1px solid #d3e0e0}.tabs button{position:relative;font-size:16px;background:none!important;border:none;border-radius:0;padding:10px 4px 13px;color:var(--muted)}.tabs button.on,.tabs button:hover{color:var(--teal)}.tabs .on:after{content:"";position:absolute;bottom:-1px;height:3px;border-radius:2px;background:var(--teal);left:0;right:0}.tabs span{font:600 13px ui-monospace,monospace;margin-right:9px;opacity:.75}.opts{padding:16px 0;flex-wrap:wrap;gap:8px}.opts button{min-width:69px;padding:6px 15px;font-size:15px}.opts .small{margin-right:6px;font-weight:bold}.opts .div{width:1px;height:22px;background:#ceddde;margin:0 6px}.panel{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #18383405;overflow:hidden}.grid{display:grid;grid-template-columns:1.34fr 1fr;min-height:540px}.canvas{display:flex;flex-direction:column;border-right:1px solid var(--line);background:radial-gradient(ellipse at center,#f6fbfa00,#f8fbfb);min-width:0}.bar{padding:17px 22px 0;font-size:13px;color:var(--muted)}.bar b{color:var(--ink);font-size:14px}.bar button{font-size:12px;padding:4px 9px}.legend{justify-content:center;gap:19px;flex-wrap:wrap;padding:9px 8px 17px}.legend span{display:flex;gap:6px;align-items:center}.legend i{display:inline-block;width:21px;height:0;border-top:3px solid}.legend .dash{border-top:2px dashed var(--orange)}.legend .thin{border-top:2px dashed var(--blue)}.legend strong{font-size:18px;line-height:1}.frame{display:flex;align-items:center;flex:1;justify-content:center;position:relative}#plot{display:block;width:100%;height:auto;max-height:clamp(396px,51vh,520px);overflow:visible}#plot.drag{touch-action:none;cursor:crosshair}#plot text{user-select:none}#plot [data-scene]{cursor:pointer}#plot [data-scene]:hover{opacity:.6}.learn{padding:22px 26px 20px;display:flex;flex-direction:column;min-width:0}.eyebrow{display:flex;align-items:center;gap:9px;font-weight:bold;letter-spacing:1px;font-size:12px;color:var(--teal);margin-bottom:5px}.eyebrow:before{content:"";width:17px;height:3px;background:#19a48a;border-radius:9px}h2{font-size:22px;line-height:1.5;letter-spacing:.3px;margin-bottom:10px}.steps{display:grid;gap:4px;margin-bottom:15px}.step{display:flex;align-items:flex-start;text-align:left;gap:12px;border:1px solid transparent;padding:9px 10px;background:none;font-weight:400;line-height:1.5;width:100%;border-radius:10px}.step.now{background:#edf8f5;border-color:#daeee8}.step i{font:600 13px/23px Arial;flex:none;width:23px;height:23px;border-radius:50%;background:#edf2f3;text-align:center;color:#627781}.step.now i{background:var(--teal);color:white}.step.done i{color:var(--teal);background:var(--mint)}.step strong{font-size:15px}.step.now strong{color:var(--teal)}.step p,.copy{font-size:14px;color:#49616e;margin-top:3px;line-height:1.65}.verdict{background:#f0f5f7;border:1px solid #dfeaec;border-radius:12px;padding:14px 17px;margin-top:auto}.verdict.green{background:#ebf8f3;border-color:#caede0;color:#006859}.verdict.coral{background:#fff3ea;border-color:#fadbc6;color:#ac4220}.verdict.blue{background:#eff3ff;border-color:#d9e2fe;color:#334a9b}.verdict b{font-size:14px}.eq{font:600 25px/1.45 Georgia,"Microsoft YaHei",serif;letter-spacing:.4px}.verdict p{color:#415864;font-size:13px;margin-top:4px}.transport{border-top:1px solid var(--line);padding:14px 22px;gap:12px}.transport button{display:grid;place-items:center;padding:8px}.transport #play{border-radius:50%;width:42px;height:42px;flex:none}.transport #play svg{width:22px;height:22px}.transport input{flex:1;min-width:50px;cursor:pointer}.transport select{padding:6px 3px;font-size:13px}.transport #next{display:flex;gap:6px;align-items:center;padding:7px 12px;font-size:13px}.note{display:flex;gap:8px;align-items:flex-start;padding:15px 4px 24px;line-height:1.75}.note .ico{margin-top:2px;color:var(--teal)}.micro{font-size:12px}.range{width:100%;cursor:grab;margin:16px 0}.switches{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}.switches button{font-size:13px;padding:6px 10px;flex:1 0 auto}.special{margin:14px 0}.special b{color:var(--teal)}.copy strong{color:var(--ink)}.meters{display:grid;grid-template-columns:70px 1fr 75px;gap:12px 9px;align-items:center;font-size:13px;margin:20px 0}.track{background:#ebf0f2;height:12px;border-radius:4px;overflow:hidden}.track div{height:100%}.choices{display:grid;gap:9px;margin:12px 0 18px}.choices button{text-align:left;font-weight:500}.choices .wrong{color:#a53920;background:#fff0eb;border-color:#efbba9}.choices .right{color:#006858;background:var(--mint);border-color:#7cbeb0}.choices button:disabled{opacity:1}.quiz .opts button{min-width:38px}.quiz .opts button.ok{color:var(--teal);border-color:var(--teal)}.quiz .opts button.bad{color:var(--red)}.quiz .opts .small:last-child{margin-left:auto}dialog{border:1px solid var(--line);border-radius:18px;width:min(760px,95vw);padding:24px;color:var(--ink);max-height:88vh}dialog::backdrop{background:#112d3e70;backdrop-filter:blur(3px)}dialog h3{font-size:16px;color:var(--teal);margin:18px 0 6px}dialog p,table{font-size:14px}table{width:100%;border-collapse:collapse}td,th{padding:7px;text-align:left;border-bottom:1px solid #e5eced}th{background:#eef6f5}a{color:var(--teal)}.foot{margin-top:18px}sub{font-size:.65em}button.hide,.hide{display:none!important}
+@media(max-width:940px){.grid{grid-template-columns:1.14fr 1fr}.learn{padding:17px}.legend{gap:12px;font-size:12px}.bar{padding:14px 13px 0}.tabs{gap:18px}.step{padding:7px}.tools button{font-size:13px}.tools{gap:5px}.opts button{min-width:54px;padding:6px 12px}.brand{gap:8px}h1{font-size:21px}}
+@media(max-width:760px){header,main{padding-inline:12px}header{padding-block:15px 11px;flex-wrap:wrap}.logo{width:36px;height:40px}header p{font-size:11px}.tools{width:100%}.tools button{flex:1;justify-content:center;padding:5px}.tabs{gap:0;justify-content:space-between}.tabs button{font-size:14px;padding:7px 1px}.tabs span,.opts .div{display:none}.opts{padding:10px 0;gap:5px}.opts .small:first-child{display:none}.opts button,.quiz .opts button{padding:5px 8px;font-size:13px;min-width:34px}.grid{display:flex;flex-direction:column;min-height:0}.canvas{border:0}.bar{padding:10px 12px 0}.bar b{font-size:13px}.legend{padding:4px 3px 10px;gap:10px;font-size:11px}#plot{max-height:47vh}.panel{display:flex;flex-direction:column;border-radius:13px}.grid{display:contents}.transport{order:1;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}.transport button{padding:6px}.transport #play{width:36px;height:36px}.transport #next{font-size:12px;padding:6px}.transport #next svg,#time{display:none}.learn{order:2;padding:15px}.step{gap:10px}.steps{margin-bottom:10px}.step:not(.now) p{display:none}.verdict{padding:10px 14px}.eq{font-size:22px}h2{font-size:19px}.note{font-size:12px}dialog{padding:16px}td,th{padding:6px 3px;font-size:12px}.eyebrow{margin-bottom:1px}}
+#offline[hidden]{display:none}
+@media(min-width:761px) and (max-width:920px){.tools button{padding:6px 7px}.logo{width:38px}}
+@media(max-width:390px){.tools button{padding:5px 1px;gap:3px;font-size:12px}}
+</style></head>
+<body>
+<header>
+ <div class="brand row"><svg class="logo" viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" rx="15" fill="#075f58"/><path d="M27 9 8 43H46Z" stroke="white" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M18 25 23 31 19 43M23 31 31 28 37 27M31 28 33 43" fill="none" stroke="#a0ecdb" stroke-width="2"/><circle cx="31" cy="28" r="3.2" fill="#ffad68"/><circle cx="23" cy="31" r="2.3" fill="white"/></svg>
+ <div><h1>三元相图 · 界线与无变量点</h1><p>含一个不一致熔融二元化合物 S 的三元系统</p></div></div>
+ <div class="tools"><button id="offline">保存离线版</button><button id="help">判据速查</button><button class="dark" id="all">连续演示</button></div>
+</header>
+<main><nav class="tabs" id="tabs"></nav><div class="opts" id="cases"></div>
+<div class="panel">
+<div class="grid"><section class="canvas">
+<div class="bar"><b id="fig"></b><span id="hint"></span></div>
+<div class="frame"><svg id="plot" viewBox="0 0 640 510" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三元相图作图动画"></svg></div><div class="legend" id="legend"></div></section>
+<section class="learn" id="learn"></section></div>
+<div class="transport"><button id="back" title="上一步" aria-label="上一步"></button><button class="dark" id="play" title="播放" aria-label="播放"></button><button id="forward" title="下一步" aria-label="下一步"></button><input id="progress" type="range" min="0" max="1000" value="0" aria-label="动画进度"><span class="small" id="time"></span><select id="speed" aria-label="播放速度"><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select><button id="next"></button></div>
+</div><div class="note" id="note"></div>
+</main>
+<dialog id="guide"><div class="row between"><h2>判据速查</h2><button onclick="this.closest('dialog').close()">关闭 ×</button></div>
+<p>定压、平衡冷却，固相组成固定，忽略固溶与气相。S = A<sub>m</sub>B<sub>n</sub>，组成点 S 在底边 AB 的 B 初晶区。加热时 S 分解为 B 和组成在 p 的液体，冷却时方向相反。</p>
+<h3>界线看切线 · L 与两固相共存，F = 1</h3>
+<p>在界线上取 M，切线与两晶相组成点 X、Y 所在直线交于 I。沿降温方向，在通常的液量减少段，I 表示瞬时净析出物的组成。界线上液体的组成也在变化，式子只表示相量的增减。</p>
+<table><tr><th>交点位置</th><th>性质</th><th>冷却时</th></tr><tr><td>X、Y 之间</td><td>共熔</td><td>L → X + Y</td></tr><tr><td>越过 X</td><td>转熔，消耗 Y</td><td>L + Y → X</td></tr><tr><td>越过 Y</td><td>转熔，消耗 X</td><td>L + X → Y</td></tr><tr><td>恰在 X 或 Y</td><td>另一相净变化为零</td><td>只净析出该端相</td></tr></table>
+<p class="small"><b>为什么转熔时消耗远端？</b> 若 I、X、Y 依次排列，X 处于 I 和 Y 之间。由杠杆规则，I 与 Y 能配成 X。换句话说，液体提供的净变化量还要加上已有的 Y 才能生成 X。</p><p class="small">切线穿过端点时，检查前后两侧是否变号。若切线平行于 XY 且不重合，则无有限交点，此瞬间液量的一阶变化为零，不能套用“远端消耗”。</p>
+<h3>无变量点看副三角形 · L 与三固相共存，F = 0</h3>
+<table><tr><th>液相点的位置</th><th>类型</th><th>降温箭头</th><th>冷却时</th></tr><tr><td>内部</td><td>低共熔</td><td>三进</td><td>L → X + Y + Z</td></tr><tr><td>越过 YZ 一边</td><td>单转熔</td><td>二进一出</td><td>L + X → Y + Z</td></tr><tr><td>越过 X 顶角</td><td>双转熔</td><td>一进二出</td><td>L + Y + Z → X</td></tr></table>
+<p class="small">箭头数按相邻界线的条数计，双箭头仍算一条。上表适用于通常的非退化情形。点落在边所在直线上时，对顶相的反应系数为零。双转熔作为通用对照，不属于本主图。</p>
+<h3>主图核对表</h3><table><tr><th>对象</th><th>类型</th><th>冷却反应方向</th></tr>
+<tr><td>e₁E / e₂P</td><td>共熔线</td><td>L → A + S / L → B + C</td></tr><tr><td>e₃E / PE</td><td>共熔线</td><td>L → A + C / L → S + C</td></tr>
+<tr><td>pP</td><td>转熔线</td><td>L + B → S</td></tr><tr><td>E</td><td>低共熔点</td><td>L<sub>E</sub> → A + S + C</td></tr><tr><td>P</td><td>单转熔点</td><td>L<sub>P</sub> + B → S + C</td></tr></table>
+<p class="foot">图形为教学示意，坐标和进度不代表实验数据。反应式省略系数，L 的下标指液相组成。参考材料可联网查看。</p>
+<p class="foot"><a target="_blank" rel="noopener" href="https://cl.sjzu.edu.cn/__local/0/8C/3B/0FCFB765520EA19315DDC4B177C_30568F8B_33286D.pdf#page=102">沈阳建筑大学《材料科学基础》教案，重心规则及第 101–102 页</a><br><a target="_blank" rel="noopener" href="https://www.nist.gov/system/files/documents/srd/General-Discussion-and-Glossary-of-Phase-Diagrams.pdf#page=12">NIST · General Discussion and Glossary of Phase Diagrams，图 XIII</a></p>
+</dialog>
+<script>
+'use strict';
+const sourcePage='<!doctype html>\n'+document.documentElement.outerHTML;
+document.getElementById('offline').onclick=()=>{
+let link=document.createElement('a'),url=URL.createObjectURL(new Blob([sourcePage],{type:'text/html;charset=utf-8'}));
+link.href=url;link.download='三元相图-离线动画.html';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};
+if(location.protocol==='file:')document.getElementById('offline').hidden=true;
+const $=id=>document.getElementById(id),plot=$('plot'),learn=$('learn');
+const icons={play:'M6 4L19 12 6 20Z',pause:'M7 5V19M17 5V19',back:'M5 5V19 M19 5L9 12 19 19Z',forward:'M19 5V19 M5 5L15 12 5 19Z',replay:'M3 11a9 9 0 1 1 3 7M3 4v7h7',book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',list:'M3 5H20M3 11H13M3 17H10M16 12L22 16 16 20Z',next:'M4 12H20M14 6L20 12 14 18',i:'M12 8V8.1M12 12V16M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12'};
+const icon=k=>'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="'+(k==='pause'?4:2)+'" stroke-linecap="round" stroke-linejoin="round" fill="'+(k==='play'?'currentColor':'none')+'" d="'+icons[k]+'"/></svg>';
+$('help').innerHTML=icon('book')+'判据速查';$('back').innerHTML=icon('back');$('forward').innerHTML=icon('forward');
+const teal='#00796c',blue='#405ec1',red='#c64c28',ink='#203b4d',grey='#708591',orange='#dc5a21',gold='#94650c';
+const V={A:[70,462],B:[570,462],C:[320,29],S:[405,462],p:[314,462],e1:[189,462],e2:[410,184.88],e3:[204,229.912],E:[222,319],P:[325,265]};
+const {A,B,C,S,p,e1,e2,e3,E,P}=V;
+const lines=[
+['pP','S','B',p,[360,362],P],['e₁E','A','S',e1,[179,380],E],['e₂P','B','C',e2,[410,252],P],['e₃E','A','C',e3,[233,263],E],['PE','S','C',P,[270,267],E]];
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>a[0]*b[1]-a[1]*b[0],len=(a,b)=>Math.hypot(...sub(a,b)),move=([x,y],u,v)=>[x+u,y+v],clamp=(x,l=0,h=1)=>Math.min(h,Math.max(l,x)),ease=x=>clamp(x)**2*(3-2*clamp(x)),inter=(a,b,c,d)=>mix(a,b,cross(sub(c,a),sub(d,c))/cross(sub(b,a),sub(d,c)));
+const coords=(l,t)=>{let a=mix(l[3],l[4],t),b=mix(l[4],l[5],t);return [mix(a,b,t),inter(a,b,V[l[1]],V[l[2]]),sub(b,a)]},Q=inter(P,B,S,C);
+const path=(d,col,w=2,fill='none',other='')=>'<path d="'+d+'" stroke="'+col+'" stroke-width="'+w+'" fill="'+fill+'" stroke-linejoin="round" stroke-linecap="round" '+other+'/>',line=(a,b,col,w=2,dash='',t=1)=>path('M'+a+'L'+mix(a,b,clamp(t)),col,w,'none',dash?'stroke-dasharray="'+dash+'"':''),poly=(pts,f,c='none',w=1)=>path('M'+pts.join('L')+'Z',c,w,f),dot=(a,r,c,stroke='#fff',w=2)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'"/>',txt=(a,k,c=ink,size=19,weight=650,halo=4,anchor='middle')=>'<text x="'+a[0]+'" y="'+a[1]+'" fill="'+c+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'" dominant-baseline="central" stroke="white" stroke-width="'+halo+'" stroke-linejoin="round" paint-order="stroke">'+k+'</text>',group=(s,opacity=1,attr='')=>'<g opacity="'+clamp(opacity)+'" '+attr+'>'+s+'</g>';
+function arrow(m,d,c,double=false,s=1){let angle=Math.atan2(d[1],d[0])*180/Math.PI;return '<g transform="translate('+m+') rotate('+angle+') scale('+s+')">'+path('M-8 -6L1 0 -8 6'+(double?'M1 -6L10 0 1 6':''),c,3.6)+'</g>'}
+const curve=(l,back=false)=>'Q'+l[4]+' '+l[back?3:5],full=l=>'M'+l[3]+curve(l);
+function grid(){let g='';for(let i=1;i<10;i++)for(let [a,b,c] of [[A,B,C],[B,A,C],[C,A,B]])g+=line(mix(a,b,i/10),mix(a,c,i/10),'#456c82',.8);return group(g,.14)}
+const patches=['M'+A+'L'+e1+curve(lines[1])+curve(lines[3],true)+'Z','M'+B+'L'+e2+curve(lines[2])+curve(lines[0],true)+'Z','M'+C+'L'+e3+curve(lines[3])+curve(lines[4],true)+curve(lines[2],true)+'Z','M'+e1+'L'+p+curve(lines[0])+curve(lines[4])+curve(lines[1],true)+'Z'],phases=['A','B','C','S'],fills=['#ffe8c2','#e0e7ff','#d6f1ed','#f6dede'],colors=['#935b08','#3e55ac','#007468','#b74d46'],centers=[[130,428],[450,405],[303,151],[259,398]];
+function base(selected=-1,foc='',arrows=0,hide=false){
+let r=patches.map((d,i)=>group(path(d,'none',0,fills[i]),!foc||foc.includes(phases[i])?.96:.37)).join('')+grid()+poly([A,B,C],'none',ink,2.5);
+lines.forEach((l,i)=>{let hot=i===selected,adj=selected===6?[0,2,4].includes(i):selected===5?[1,3,4].includes(i):false,c=hot?teal:adj&&arrows?(i===4&&selected===6?red:teal):'#516c7c';
+if(hot)r+=path(full(l),'#ffffff',10);
+r+=path(full(l),c,hot?5.5:adj&&arrows?3.7:2.6);
+let t=adj&&arrows?.42+.25*arrows:[.30,.31,.34,.32,.34][i],[m,,d]=coords(l,t);
+if(!hide)r+=arrow(m,d,c,i===0,adj&&arrows?1.25:.91);
+});
+phases.forEach((v,i)=>r+=group(dot(centers[i],18,'#ffffffab',colors[i],1.3)+txt(centers[i],v,colors[i],20,700,0),!foc||foc.includes(v)?1:.5));return r}
+function labels(interactive=true,select=-1){
+let r='';for(let [k,a] of Object.entries(V)){let v=phases.includes(k),n=k==='E'||k==='P',o={A:[-17,11],B:[17,11],C:[0,-18],S:[0,24],p:[0,24],e1:[0,24],e2:[21,-8],e3:[-21,-7],E:[-24,1],P:select===4?[20,15]:[-13,-21]}[k];
+r+=dot(a,n?6:4.6,ink,'white',1.6)+txt(move(a,...o),({e1:'e₁',e2:'e₂',e3:'e₃'})[k]||k,ink,v||n?21:19)}
+if(interactive){lines.forEach((l,i)=>r+=group(path(full(l),'transparent',22),1,'data-scene="'+i+'"'));[E,P].forEach((a,i)=>r+=group(dot(a,17,'transparent','none'),1,'data-scene="'+(6+i)+'"'))}return r}
+function mark(a,c,text,dx=0,dy=-22){return dot(a,13,c+'23','none')+dot(a,6.2,c)+txt(move(a,dx,dy),text,c,20)}
+
+const chapters=['界线性质','无变量点性质','P 点的三种结局','随堂练习'],names=[...lines.map(l=>l[0]),'切线变式','E 点','P 点','通用重心图','液相先耗尽','同时耗尽','B 先耗尽'];
+names[20]="二元边界点";const chapter=i=>i===20?1:i<6?0:i<9?1:i<12?2:3;
+const cases=[[0,1,2,3,4,5],[6,7,20,8],[9,10,11],[12,13,14,15,16,17,18,19]],dur=[14,14,14,14,14,24,15,15,34,11,11,13];dur[20]=18;const order=cases.slice(0,3).flat(),nextId=()=>order[order.indexOf(scene)+1]??12;
+let scene=0,u=0,playing=false,chain=false,last=0,quizIndex=12,answers={},manual=null,dragging=false,cache='';
+const btn=(k,s,cls='',attr='')=>'<button class="'+cls+'" '+attr+' data-'+k+'>'+s+'</button>',tag=t=>'<div class="eyebrow">'+t+'</div>',result=(c,title,eq,info)=>'<div class="verdict '+c+'"><b>'+title+'</b>'+(eq?'<div class="eq">'+eq+'</div>':'')+'<p>'+info+'</p></div>';
+const set=(el,s)=>{if(cache!==s){learn.innerHTML=s;cache=s}};
+function info(heading,hint,legend,note){$('fig').textContent=heading;$('hint').textContent=hint;$('legend').innerHTML=legend;$('note').innerHTML=icon('i')+'<span>'+note+'</span>'}
+const leg=(c,t,d='')=>'<span><i class="'+d+'" style="color:'+c+'"></i>'+t+'</span>',tanLeg=leg(teal,'所选界线')+leg(blue,'固相连线')+leg(orange,'切线','dash'),pointLeg=leg(blue,'副三角形','thin')+leg(teal,'降温指向该点')+leg(red,'降温离开该点');
+function setup(){
+let ch=chapter(scene);document.querySelector('main').classList.toggle('quiz',ch===3);
+$('tabs').innerHTML=chapters.map((v,i)=>btn('tab="'+i+'"','<span>0'+(i+1)+'</span>'+v,i===ch?'on':'')).join('');
+$('cases').innerHTML='<span class="small">'+['选择界线','选择对象','比较反应物余量','选择题目'][ch]+'</span>'+cases[ch].map((i,j)=>(i===5||i===8?'<span class="div"></span>':'')+btn('scene="'+i+'"',ch===3?j+1:names[i],(scene===i?'sel ':'')+(answers[i]==null?'':answers[i]===questions[i-12][2]?'ok':'bad'))).join('')+(ch===3?'<span class="small">答对 '+Object.keys(answers).filter(i=>answers[i]===questions[i-12][2]).length+' / 8</span>':'');
+plot.classList.toggle('drag',scene===5||scene===8);
+if(scene<5)info('液相面投影','点击界线或 E、P 切换',tanLeg,'圈内字母表示初晶区，边上的 A、B、C、S 才是晶相组成点。小写 p 是二元转熔点，大写 P 是三元无变量点。单、双箭头都指向低温，双箭头标记转熔线。');
+else if(scene===5)info('局部放大 · 一条弯曲界线','上下拖动 试一试',tanLeg,'这是通用局部示意，与主图五条界线分开讨论。M 是液相组成，I 是切线交点。判断要看当地的切线，不能用连接整条曲线两端的弦代替。');
+else if(scene===20)info("二元边界 · 四个无变量点","只看所在的二元系",leg(blue,"两固相组成连线")+leg(orange,"二元液相点"),"在二元边上，第三组元含量为零。定压下三相共存时 F = 2 − 3 + 1 = 0。边上的小写 p 与内部大写 P 不同，p 点反应并不生成 C。");else if(scene<8)info('液相面投影','点击界线或 E、P 切换',pointLeg,'定压下，三组元、四相共存，自由度 F = 3 − 4 + 1 = 0。四相共存期间温度和各相组成固定，各相的量仍会改变。双箭头代表一条转熔线，数方向时只计一次。');
+else if(scene===8)info('通用判据 · 三固相组成三角形','拖动液相点 D',leg(teal,'重心位')+leg('#df9835','交叉位')+leg(red,'共轭位'),'X、Y、Z 是三个晶相的组成点，图中只画它们的相对位置。拖动 D 表示比较不同假设相图，并非同一系统的冷却路线。主图中只有 E 和 P 两个三元无变量点。');
+else if(scene<12)info('P 点反应与后续路径','固定液相组成 P，改变 B 的量',leg(blue,'产物连线 SC')+leg(red,'反应物连线 PB')+leg(teal,'剩余液相路径'),'假定到达 P 时已有可反应的 B，并保持平衡。下方用“恰好消耗初始液相所需的 B 量”为 B 的一个单位，液相则以自身初始量为一个单位。两条进度条的单位不同。');
+else info('读图练习 · '+(scene-11)+' / 8','先判断，再选择','<span>回看后，点击「随堂练习」回到本题</span>','每题计首次作答。可在题号间自由切换，最后一题提供重练按钮。');
+$('next').innerHTML=(scene===19?'重新练习':ch===3?'下一题':scene===11?'开始练习':'下一例')+icon('next');
+document.querySelectorAll('.transport > :not(#next)').forEach(el=>el.classList.toggle('hide',ch===3));
+}
+function steps(top,title,list,ver){
+let now=Math.min(3,Math.floor(u*4));
+set(learn,tag(top)+'<h2>'+title+'</h2><div class="steps">'+list.map(([a,b],i)=>btn('step="'+i+'"','<i>'+(i+1)+'</i><div><strong>'+a+'</strong><p>'+b+'</p></div>','step '+(now===i?'now':i<now?'done':''))).join('')+'</div>'+ver)}
+function drawLine(i,t,progress=1,quiz=false){
+let l=lines[i],a=V[l[1]],b=V[l[2]],[m,I,d]=coords(l,t);
+let r=base(i,l[1]+l[2],0,quiz),g=ease((progress-.24)*6),f=ease((progress-.48)*6);
+r+=line(a,b,blue,4,'',g)+group(dot(a,10,'none',blue,3)+dot(b,10,'none',blue,3),g);
+if(i===0)r+=line(a,I,blue,2.8,'6 5',g);
+let k=46/len(m,I),ext=mix(m,I,-k);
+r+=group(line(ext,I,orange,3,'8 6',f)+mark(I,orange,'I',i===2?20:i===3?-20:0,i===2?0:i===3?0:-22),f);
+r+=mark(m,teal,'M',...[[24,1],[24,0],[20,17],[24,-5],[5,24]][i]);
+return r+labels(!quiz,i)}
+function lineLesson(){
+let l=lines[scene],x=l[1],y=l[2],pair=x+y,trans=scene===0;
+let t=.64+.19*Math.sin(ease((u-.56)/.44)*Math.PI*2);
+plot.innerHTML=drawLine(scene,t,u);
+steps('切线规则  /  0'+(scene+1)+'  ·  05',l[0]+' 是哪种界线？',[
+['找出两侧初晶区','在 '+l[0]+' 上取 M。两侧分别是 '+x+' 和 '+y+' 初晶区。'],
+['连接晶相组成点','连接 '+x+' 与 '+y+' 的组成点，得到蓝色线段 '+pair+'。'+(trans?'向 S 外侧延长。':scene===4?'注意 SC 在大三角形内部。':'')],
+['过 M 作切线','橙色虚线与 '+pair+' 所在直线交于 I。'+(trans?'顺序为 I、S、B。':'I 在 '+x+' 与 '+y+' 之间。')],
+[trans?'外侧交点，远端被消耗':'内侧交点，两相共同析出',trans?'B 离 I 更远。已有的 B 与液相反应，生成 S。':'沿箭头降温，'+x+' 和 '+y+' 的量都增加。']
+],u<.74?result('','观察任务','',trans?'观察 I 在 SB 的哪一侧，再比较 I 到 S、B 的距离。':'观察 M 沿曲线移动时，I 是否始终落在线段 '+pair+' 上。'):result(trans?'coral':'green',trans?'转熔线 · 双箭头':'共熔线 · 单箭头',trans?'L + B → S':'L → '+x+' + '+y,trans?'I 与 B 按比例混合才能得到 S。因此必须消耗已有的 B。':'本段各点的判据相同。液相组成沿界线连续改变。'))}
+function pointPlot(i,pr,quiz=false){
+let p0=i===6,E0=p0?E:P,a=p0?A:B,tri=[a,S,C],f=ease((pr-.22)*6),h=ease((pr-.47)*6),k=ease((pr-.73)*5);
+let r=base(i-1,p0?'ASC':'BSC',k);
+r+=group(poly(tri,'#5273eb17')+line(a,S,blue,3,'8 5')+line(S,C,blue,3,'8 5')+line(C,a,blue,3,'8 5')+tri.map(v=>dot(v,10,'none',blue,3)).join(''),f);
+if(p0)r+=group(tri.map(v=>line(E,v,teal,2,'5 6',h)).join(''),h);
+else r+=group(line(P,B,red,3,'7 5',h)+mark(Q,red,'Q',18,-12),h);
+r+=dot(E0,14,'none',p0?teal:red,3);
+return r+labels(!quiz)}
+function pointLesson(){
+let e=scene===6,letter=e?'E':'P';
+plot.innerHTML=pointPlot(scene,u);
+steps('重心规则  /  '+(e?'01':'02')+'  ·  02',letter+' 点发生什么反应？',e?[
+['读出三种共存固相','E 周围是 A、S、C 三个初晶区。'],
+['连接 A、S、C','用三个组成点围成副三角形 △ASC。'],
+['判断 E 在哪里','E 在 △ASC 内，称为重心位。它不必恰好在几何中心。'],
+['核对降温箭头','e₁E、e₃E、PE 全部指向 E，三进零出。']
+]:[
+['读出三种共存固相','P 周围是 B、S、C，不能沿用 E 的副三角形。'],
+['连接 B、S、C','P 在 △BSC 外，只越过了 SC 这条边。'],
+['找出被消耗的固相','连接 PB，与 SC 相交于 Q。P 与 B 分居 SC 两侧，所以 B 参加反应。'],
+['核对降温箭头','pP 和 e₂P 指向 P，PE 离开 P，二进一出。']
+],u<.74?result('','观察任务','',e?'找出包围 E 的三个晶相组成点。':'试着找到能与 P 连线并穿过 SC 的顶点。'):e?result('green','低共熔点 · 重心位','L<sub>E</sub> → A + S + C','液相在 E 耗尽，平衡结晶结束。'):result('coral','单转熔点 · 交叉位','L<sub>P</sub> + B → S + C','Q 是两组反应物与产物的共同平均组成。P 是否为终点取决于谁先耗尽。'))}
+const stops=[.1,Math.sqrt(65/370),Math.sqrt(185/370),Math.sqrt(305/370),1];
+function tour(n){let v=u*n,j=Math.min(n-1,Math.floor(v));return [j,j+ease((v-j-.51)/.46)*(j===n-1?0:1)]}
+function at(arr,v){let j=Math.floor(v);return mix([arr[j]],[arr[Math.min(j+1,arr.length-1)]],v-j)[0]}
+function localPlot(t,parallel=false){
+let x=[200,402],y=[440,402],m=[135+390*t-370*t*t,402-350*t],I=[135+370*t*t,402],r='';
+if(parallel){m=[320,212];r=path('M107 310 Q320 114 533 310',teal,5)+line([73,212],[567,212],orange,3,'9 6')+arrow([353,214],[1,.14],teal)+txt([320,120],'切线 ∥ XY',red,22)}
+else{r=path('M135 402 Q330 227 155 52',teal,5)+arrow([209.375,314.5],[205,-350],teal)+arrow([210.2,122],[-202,-350],teal);
+r+=line(mix(m,I,-Math.min(36/len(m,I),1)),I,orange,3,'8 5')}
+r+=line([65,402],[575,402],blue,2,'7 6')+line(x,y,blue,4)+dot(x,7,blue)+dot(y,7,blue)+txt([200,430],'X',blue,22)+txt([440,430],'Y',blue,22)+mark(m,teal,'M',26,0);
+if(!parallel)r+=mark(I,orange,'I',0,-23);
+return r}
+function local(){
+let t=manual??(u>=5/6?-1:at(stops,Math.min(4,tour(6)[1]))),parallel=t===-1;
+let k=parallel?5:Math.abs(t-stops[1])<1e-6?1:Math.abs(t-stops[3])<1e-6?3:t<stops[1]?0:t<stops[3]?2:4;
+plot.innerHTML=localPlot(t,parallel);
+let states=[['越过 X','L + Y → X','I 在 X 外侧，离 I 更远的是 Y，因此 Y 被回吸。'],['恰在 X','L → X','Y 的净变化瞬时为零，只有 X 净析出。再往前，Y 由消耗变为析出。'],['位于段内','L → X + Y','两个晶相同时析出，I 越靠近某一端，净析出物中该相的比例越高。'],['恰在 Y','L → Y','X 的净变化瞬时为零，只有 Y 净析出。再往前，X 由析出变为消耗。'],['越过 Y','L + X → Y','I 在 Y 外侧，X 离 I 更远，故消耗 X，生成 Y。'],['平行特例','液相量瞬时不变','切线平行于 XY，无有限交点。图中液相组成向右移，为守恒须消耗 Y、析出 X。']];
+let [title,eq,desc]=states[k];
+set(learn,tag('通用变式  /  切线规则')+'<h2>一条界线能改变性质吗？</h2><p class="copy">沿曲线由下向上移动 M。切线随之转动，交点 I 从 X 左侧移到 Y 右侧。先越过 X，再越过 Y，界线由转熔变为共熔，再变回转熔。</p><div class="switches">'+states.map(([v],i)=>btn('local="'+i+'"',v,k===i?'sel':'')).join('')+'</div><div class="special copy"><b>判断顺序</b><br>先看 I 在不在线段内部。若在外侧，靠近 I 的晶相析出，离 I 较远的晶相被消耗。<br><br>最后对照另一条界线的平行特例。</div>'+result(['coral','blue','green','blue','coral','blue'][k],title+' · '+['转熔','转折点','共熔','转折点','转熔','无有限交点'][k],eq,desc))}
+const tri=[[201,324],[439,324],[320,118]],letters=['X','Y','Z'],samples=[[320,255],[443,186],[197,186],[320,404],[99,383],[541,383],[320,40],[320,324],[139,324]],labs=['内部','越过 YZ','越过 XZ','越过 XY','越过 X 顶角','越过 Y 顶角','越过 Z 顶角','边上','延长线上'];
+function weights(d){let z=(324-d[1])/206,y=(d[0]-201-119*z)/238;return [1-z-y,y,z].map(v=>Math.abs(v)<.00001?0:v)}
+function baryPlot(d,quiz=false){
+let r='<defs><clipPath id="clip"><rect x="26" y="8" width="588" height="480" rx="14"/></clipPath></defs><g clip-path="url(#clip)"><rect width="640" height="510" fill="#fff4df"/>';
+tri.forEach((a,i)=>{let b=tri[(i+1)%3],c=tri[(i+2)%3];r+=poly([a,mix(a,b,-3),mix(a,c,-3)],'#fce0d8')});
+r+=poly(tri,'#d7f2e9',teal,2.6);
+tri.forEach((a,i)=>{let b=tri[(i+1)%3];r+=line(mix(a,b,-2),mix(a,b,3),grey,1.8,'7 6')});r+='</g>';
+let w=weights(d),positive=tri.filter((a,i)=>w[i]>0),negative=tri.filter((a,i)=>w[i]<0);
+if(!quiz){
+if(negative.length===1&&positive.length===2){let q=inter(d,negative[0],...positive);r+=line(d,negative[0],red,3)+line(...positive,teal,4)+dot(q,6,ink)}
+else if(negative.length===2)r+=poly([d,...negative],'#ffffff38',red,2.6)+dot(positive[0],13,'none',teal,3);
+else r+=positive.map(a=>line(d,a,teal,2,'7 5')).join('')}
+tri.forEach((a,i)=>r+=dot(a,6,ink)+txt(move(a,...[[-15,18],[15,18],[23,0]][i]),letters[i],ink,21));
+return r+mark(d,blue,'D',d[0]>556?-23:23,0)}
+function bary(){
+let [j,v]=tour(samples.length),d=manual??mix(samples[j],samples[Math.min(j+1,samples.length-1)],v-j);
+let w=weights(d),pos=letters.filter((a,i)=>w[i]>0),neg=letters.filter((a,i)=>w[i]<0),zero=letters.filter((a,i)=>!w[i]),n=neg.length;
+let title=zero.length?'临界位置':['低共熔 · 三进','单转熔 · 二进一出','双转熔 · 一进二出'][n],reason=zero.length?zero.join('、')+' 的系数为零，不能按普通三类数箭头。':n===0?'D 在三角形内，三个固相都析出。':n===1?'D 与 '+neg[0]+' 的连线穿过 '+pos.join('')+'，因此消耗 '+neg[0]+'。':pos[0]+' 落在 △D'+neg.join('')+' 内。液相和另外两种固相共同生成 '+pos[0]+'。';
+plot.innerHTML=baryPlot(d);
+set(learn,tag('通用对照  /  非主图')+'<h2>越过一条边，还是一个顶角？</h2><p class="copy">三条边的延长线分出七个区域。点选位置，或拖动 D，观察三个重心坐标的正负。</p><div class="switches">'+labs.map((l,i)=>btn('sample="'+i+'"',l,len(d,samples[i])<.1?'sel':'')).join('')+'</div><div class="special copy"><b>将 D 写成 X、Y、Z 的加权和</b><br>'+letters.map((a,i)=>'<strong style="color:'+(w[i]<0?red:teal)+'">'+a+' '+(w[i]>0?'+':'')+w[i].toFixed(2)+'</strong>').join('　')+'<br>正值表示生成，负值移到反应物一侧。零表示该相的量不变。数值为示意，显示到小数点后两位。</div>'+result(zero.length?'blue':n?'coral':'green',title,['L<sub>D</sub>',...neg].join(' + ')+' → '+pos.join(' + '),reason))}
+
+function fate(){
+let j=scene-9,initial=[1.4,1,.62][j],done=ease((u-.08)/.56)*Math.min(1,initial),b=initial-done,l=1-done,pathT=j===2?ease((u-.68)/.32):0;
+let r=base(6,'BSC')+line(S,C,blue,3,'7 4')+line(P,B,red,3,'7 4')+mark(Q,red,'Q',20,-13)+dot(P,14,red+'22',red,2);
+if(j===2&&u>.64){let [m,,d]=coords(lines[4],pathT);r+=path('M'+P+'Q'+mix(P,lines[4][4],pathT)+' '+m,teal,5)+dot(m,9,teal)+arrow(m,d,teal)}
+plot.innerHTML=r+labels();
+let after=u>=.64;
+let meter=(name,v,col,unit)=>'<b>'+name+'</b><div class="track"><div style="background:'+col+';width:'+v/1.4*100+'%"></div></div><span>'+(v===0?'已耗尽':v.toFixed(2)+' '+unit)+'</span>';
+let msg=['液相先用完，仍有 B 剩余。没有液相再沿 PE 移动，最终固相为 B、S、C。','液相和 B 按反应所需比例同时用完。最终留下 S 和 C。','B 已用完，剩余液相沿 PE 继续冷却，在 E 低共熔，最终固相为 A、S、C。'][j];
+set(learn,tag('平衡冷却  /  0'+(j+1)+'  ·  03')+'<h2>'+names[scene]+'</h2><p class="copy">在 P 点发生 <strong>L<sub>P</sub> + B → S + C</strong>。设初始液相为 1 份，恰好与它完全反应所需的 B 为 1 个当量。</p><div class="meters">'+meter('液相 L',l,'#078879','份')+meter('晶相 B',b,'#546fc9','当量')+'</div><p class="copy">本例起始 B 为 '+initial.toFixed(2)+' 当量。条形只记录 P 点反应的消耗量，离开 P 后保留该时刻读数。</p><div class="special copy"><b>为什么液相点没有一直移动？</b><br>在 P 发生四相反应时，液相组成固定。只有 B 先耗尽且还有液体，液相点才离开 P。</div>'+result(after?'green':'blue',after?['B 过量','恰好配平','液相过量'][j]:'P 点等温反应',after?j===2?'P → E，结晶止于 E':'结晶止于 P':'L<sub>P</sub> + B → S + C',after?msg:'留意哪一条先降至零。'))}
+const questions=[
+['pP 上 M 点的切线交于 I，哪一种晶相被消耗？',['S','B','两者都析出'],1,'交点顺序为 I、S、B。远端 B 被消耗，近端 S 析出。',0],
+['判断 PE 的性质，应该连接哪两个组成点？',['P 和 E','A 和 B','S 和 C'],2,'PE 分隔 S、C 两个初晶区。P 和 E 是液相点，不能作固相连线。',4],
+['切线正好通过 Y 时，两固相的净变化是什么？',['只净析出 Y','只净析出 X','X、Y 同时析出'],0,'I 与 Y 重合，X 在这一瞬间的净变化为零。',5],
+['看到 E 点，应该选哪个副三角形？',['△ABC','△BSC','△ASC'],2,'E 周围是 A、S、C。E 位于 △ASC 内，是低共熔点。',6],
+['P 点的降温反应是哪一个？',['L + S → B + C','L + B → S + C','L → B + S + C'],1,'PB 穿过 SC，故 B 在反应物一侧。两条界线指向 P，一条离开。',7],
+['液相点 D 越过 X 顶角，哪一相生成？',['X','Y 和 Z','X、Y、Z'],0,'X 被包在 △DYZ 中，因此 L + Y + Z → X。这是通用双转熔情形。',8],
+['到达 P 时，B 只有所需量的 62%。平衡冷却，液相将怎样变化？',['在 P 耗尽','回到 p','沿 PE 前往 E'],2,'B 先用完，剩余液相继续沿共熔线 PE 移动。',11],
+['pP 用双箭头标记。数 P 点的降温方向时，该怎样计数？',['三进一出','二进一出','一进二出'],1,'pP 虽然有双箭头，也只算一条。pP、e₂P 进入，PE 离开。',7]];
+function quiz(){
+let [q,opts,correct,why,id]=questions[scene-12],a=answers[scene],ok=a===correct;
+plot.innerHTML=scene===12?drawLine(0,.63,1,true):scene===13?base(4)+labels(false):scene===14?localPlot(stops[3]):scene===17?baryPlot(samples[4],true):base(scene===15?5:6,'',1)+labels(false);
+set(learn,tag('随堂练习  /  0'+(scene-11)+'  ·  08')+'<h2>'+q+'</h2><div class="choices">'+opts.map((o,i)=>btn('answer="'+i+'"','ABC'[i]+'　'+o,a==null?'':i===correct?'right':i===a?'wrong':'',a==null?'':'disabled')).join('')+'</div>'+(a==null?'<p class="copy">选择一项查看判断依据。</p>':result(ok?'green':'coral',ok?'回答正确':'正确答案为 '+('ABC'[correct]),'',why)+'<div class="switches">'+btn('scene="'+id+'"','回看对应演示')+btn('scene="'+(scene===19?12:scene+1)+'"',scene===19?'返回第一题':'继续答题','sel')+'</div>'))}
+function sync(){
+let k=playing?'pause':u>=1?'replay':'play',t=playing?'暂停':u>=1?'重播':'播放';if($('play').title!==t||!$('play').innerHTML)$('play').innerHTML=icon(k);
+$('play').title=t;$('play').setAttribute('aria-label',t);$('all').innerHTML=chain?icon('pause')+'停止连播':icon('list')+'连续演示';
+$('progress').value=Math.round(1000*u);$('time').textContent=chapter(scene)<3?Math.floor(u*dur[scene])+' / '+dur[scene]+' 秒':'';
+$('back').disabled=u<=0&&manual==null;$('forward').disabled=u>=1&&manual==null}
+function binary(){
+let j=Math.min(3,Math.floor(u*4)),t=ease((4*u-j)*2),l=lines[j],a=V[l[1]],b=V[l[2]],m=l[3],n=['p','e₁','e₂','e₃'][j],pair=l[1]+l[2];
+let r=base(-1,pair)+line(a,b,blue,4,'',t)+group(dot(a,10,'none',blue,3)+dot(b,10,'none',blue,3),t);
+if(j===0)r+=line(a,p,blue,3,'6 5',t);
+plot.innerHTML=r+labels(false)+dot(m,13,'none',orange,3)+dot(m,5,orange);
+set(learn,tag('二元对照  /  0'+(j+1)+'  ·  04')+'<h2>边上的 '+n+' 点怎么判断？</h2><p class="copy">只看这条边上的两种共存固相。将液相组成点与两个固相组成点排在同一条直线上，比较先后顺序。</p><div class="switches">'+['p','e₁','e₂','e₃'].map((z,i)=>btn('binary="'+i+'"',z,j===i?'sel':'')).join('')+'</div><div class="special copy"><b>沿边读出顺序</b><br>'+(j===0?'p — S — B。S 在 p 和 B 之间，因此液体和 B 能共同生成 S。':' '+l[1]+' — '+n+' — '+l[2]+'。液相点位于两固相之间，冷却时两相都析出。')+'<br><br>对比三元 P 点，那里还有 C 参与，反应为 L<sub>P</sub> + B → S + C。</div>'+result(j===0?'coral':'green',j===0?'二元转熔点':'二元低共熔点','L<sub>'+n+'</sub>'+(j===0?' + B → S':' → '+l[1]+' + '+l[2]),j===0?'反向加热时，S 分解为 B 和组成在 p 的液体，这就是不一致熔融。':'这里只需在一条直线上作判断。'))
+}
+function draw(){
+if(scene===20)binary();else if(scene<5)lineLesson();else if(scene===5)local();else if(scene<8)pointLesson();else if(scene===8)bary();else if(scene<12)fate();else quiz();
+sync()}
+function go(i,auto=true,keep=false){scene=i;if(chapter(i)===3)quizIndex=i;u=0;manual=null;playing=auto&&chapter(i)<3;chain=keep;last=performance.now();setup();draw()}
+function stop(){playing=false;chain=false;sync()}
+function seek(v){stop();u=clamp(v);manual=null;draw()}
+function jump(dir){
+let list=scene===5?[0,1,2,3,4,5].map(i=>i/6):scene===8?samples.map((_,i)=>i/9):scene===20?[0,.25,.5,.75]:scene>=9?[0,.35,.65,.85]:[0,.23,.46,.71];list.push(1);
+let snaps=list.map(x=>x===0||x===1?x:scene===5||scene===8||scene===20?x+.02:x+.2);
+seek((dir>0?snaps.find(x=>x>u+.001):snaps.reverse().find(x=>x<u-.001))??(dir>0?1:0))}
+function toggle(){if(playing){stop();return}if(u>=1)u=0;manual=null;playing=true;last=performance.now();draw()}
+$('help').onclick=()=>{stop();$('guide').showModal()};$('all').onclick=()=>chain?stop():go(0,true,true);
+$('back').onclick=()=>jump(-1);$('forward').onclick=()=>jump(1);$('next').onclick=()=>{if(scene===19){answers={};go(12)}else go(chapter(scene)===3?scene+1:nextId())};
+$('play').onclick=toggle;$('progress').oninput=e=>seek(+e.target.value/1000);
+document.addEventListener('click',ev=>{
+if(plot.contains(ev.target))return;let el=ev.target.closest('[data-tab],[data-scene],[data-step],[data-local],[data-sample],[data-answer],[data-binary]');if(!el)return;
+let d=el.dataset;
+if(d.binary!=null)seek(+d.binary/4+.17);else if(d.tab!=null)go(+d.tab===3?quizIndex:cases[d.tab][0]);else if(d.scene!=null)go(+d.scene);else if(d.step!=null)seek([.19,.43,.68,1][d.step]);else if(d.local!=null){stop();manual=stops[d.local]??-1;u=d.local/6+.04;draw()}else if(d.sample!=null){stop();manual=samples[d.sample];u=d.sample/9;draw()}else if(d.answer!=null&&answers[scene]==null){answers[scene]=+d.answer;setup();draw()}});
+function drag(e){
+let pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(plot.getScreenCTM().inverse());
+if(scene===5){let t=clamp((402-pt.y)/350,.1,1);manual=stops.find(v=>Math.abs(v-t)<.016)??t;let j=stops.findIndex(v=>v>=manual);u=j<=0?0:(j-1+.51+.46*(manual-stops[j-1])/(stops[j]-stops[j-1]))/6}
+else if(scene===8){let d=[clamp(pt.x,45,590),clamp(pt.y,25,472)];let w=weights(d),j=w.findIndex(v=>Math.abs(v)<.022);if(j>=0){let [x,y]=d;if(j===2)d[1]=324;else d[0]=tri[1-j][0]+(j===0?-119:119)*(324-y)/206}manual=d}draw()}
+plot.onpointerdown=e=>{let hit=e.target.closest("[data-scene]");if(hit){go(+hit.dataset.scene);return}if(scene!==5&&scene!==8)return;stop();dragging=true;plot.setPointerCapture(e.pointerId);drag(e)};
+plot.onpointermove=e=>{if(dragging)drag(e)};plot.onlostpointercapture=()=>dragging=false;
+document.addEventListener('keydown',e=>{if($('guide').open||chapter(scene)===3||/INPUT|SELECT|BUTTON/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();toggle()}if(e.key==='ArrowRight')jump(1);if(e.key==='ArrowLeft')jump(-1)});
+function tick(now){
+if(playing&&now-last>=30){let dt=Math.min(.1,(now-last)/1000);last=now;u=clamp(u+dt*Number($('speed').value)/dur[scene]);
+if(u>=1){if(chain&&scene!==11)go(nextId(),true,true);else{playing=false;chain=false;draw()}}else draw()}
+requestAnimationFrame(tick)}
+go(0,!matchMedia('(prefers-reduced-motion: reduce)').matches);requestAnimationFrame(tick);
+</script></body></html>
